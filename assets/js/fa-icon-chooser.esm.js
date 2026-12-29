@@ -98,6 +98,14 @@ import 'https://cdn.jsdelivr.net/npm/@fortawesome/fa-icon-chooser@0.11.0/dist/fa
     return iconSets.includes(familyStyleString);
   }
 
+  // ACF blocks (v3) listen with addEventListener, which jQuery's trigger() doesn't reach. A native event reaches both.
+  function setInputValue(input, value) {
+    input.val(value);
+    input.each(function () {
+      this.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  }
+
   function handleResult(event) {
     const result = event.detail || {};
 
@@ -108,7 +116,7 @@ import 'https://cdn.jsdelivr.net/npm/@fortawesome/fa-icon-chooser@0.11.0/dist/fa
       unicode: result.icon?.[3] || unicodes.get(result.iconName) || '',
     };
 
-    inputEl.val(`${JSON.stringify(iconData)}`).trigger('change');
+    setInputValue(inputEl, JSON.stringify(iconData));
 
     previewEl.html('');
     if (iconData.style && iconData.id) {
@@ -239,9 +247,9 @@ import 'https://cdn.jsdelivr.net/npm/@fortawesome/fa-icon-chooser@0.11.0/dist/fa
 
     $el.find('.fa-icon-clear').on('click', function () {
       let wrapper = $(this).closest('.acf-input');
-      let input = wrapper.find('input');
+      let input = wrapper.find('.acf-input-wrap input');
       let preview = wrapper.find('.icon_preview');
-      input.val('');
+      setInputValue(input, '');
       preview.empty();
     });
   }
@@ -291,7 +299,7 @@ import 'https://cdn.jsdelivr.net/npm/@fortawesome/fa-icon-chooser@0.11.0/dist/fa
       let wrapper = $(this).closest('.acf-input');
       let input = wrapper.find('input');
       let preview = wrapper.find('.icon_preview');
-      input.val('').trigger('change');
+      setInputValue(input, '');
       preview.empty();
     });
   }
