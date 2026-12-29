@@ -425,7 +425,10 @@ if ( ! class_exists( 'acf_field_font_awesome' ) ) :
 							'unicode'	=> '&#x' . esc_attr($icon_json->unicode) . ';'
 						];
 
-						if ( 'fak' == $icon_json->style || 'custom' == $icon_json->style ) {
+						// The FontAwesome 7 icon picker doesn't store SVG data for kit uploads, so only add it when it's there.
+						if ( ( 'fak' == $icon_json->style || 'custom' == $icon_json->style ) && ( ! empty( $icon_json->path ) || ! empty( $icon_json->html ) ) ) {
+							$icon_json = (object) ((array) $icon_json + ['path' => '', 'width' => 0, 'height' => 0]);
+
 							$path_data_element = '<svg class="svg-inline--fa" viewBox="0 0 ' . $icon_json->width . ' ' . $icon_json->height . '">';
 							if ( is_array( $icon_json->path ) ) {
 								foreach ( $icon_json->path as $path ) {
