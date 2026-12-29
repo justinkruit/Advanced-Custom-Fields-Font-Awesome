@@ -108,9 +108,6 @@ if (! class_exists('acf_field_font_awesome')) :
 				if (($key = array_search('duotone', $field['icon_sets'])) !== FALSE) {
 					$field['icon_sets'][$key] = 'duotone_solid';
 				}
-
-				// Fix utility families previously saved with the wrong style name
-				$field['icon_sets'] = preg_replace('/^(utility(?:-duo|-fill)?)_semisolid$/', '$1_semibold', $field['icon_sets']);
 			}
 
 			$selected_field_sets	= ! empty($field['icon_sets']) ? $field['icon_sets'] : ['classic_solid', 'classic_regular', 'brands'];

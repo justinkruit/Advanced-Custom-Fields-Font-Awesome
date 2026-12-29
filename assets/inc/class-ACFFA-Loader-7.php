@@ -723,11 +723,7 @@ class ACFFA_Loader_7 {
 			'brands'	=> 'classic_brands',
 			'duotone'	=> 'duotone_solid',
 			'custom'	=> 'kit_custom',
-			'fak'		  => 'kit_custom',
-			// Saved by versions before 6.2.5
-			'utility_semisolid'			=> 'utility_semibold',
-			'utility-duo_semisolid'		=> 'utility-duo_semibold',
-			'utility-fill_semisolid'	=> 'utility-fill_semibold'
+			'fak'		  => 'kit_custom'
 		];
 
 		foreach ($icon_set as $key => $value) {
