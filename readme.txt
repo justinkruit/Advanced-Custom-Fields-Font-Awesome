@@ -5,7 +5,7 @@ Tags: Advanced Custom Fields, ACF, Font Awesome, FontAwesome
 Requires at least: 6.5
 Tested up to: 7.2
 Stable tag: 6.2.5
-Requires PHP: 5.6
+Requires PHP: 7.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,8 +15,8 @@ Adds a new 'Font Awesome Icon' field to the popular Advanced Custom Fields plugi
 
 Add a [Font Awesome](http://fontawesome.com/) icon field type to Advanced Custom Fields.
 
-* Specify which FontAwesome icon sets to use (Solid, Regular, Light, Thin, Duotone, Duotone Sharp, Brands, and Custom Upload Icons) (Some features only available with FontAwesome 5.x or 6.x icons)
-* Create your own custom filtered list of FontAwesome icons to use with your fields. Use different custom icon sets with different fields
+* Specify which FontAwesome icon sets to use (Solid, Regular, Light, Thin, Duotone, Sharp, Sharp Duotone, Brands, Custom Upload Icons, and the newer FontAwesome 7.x styles such as Slab, Jelly, Notdog and Utility) (Available icon sets depend on your FontAwesome version and plan)
+* Create your own custom filtered list of FontAwesome icons to use with your fields. Use different custom icon sets with different fields (FontAwesome 4.x, 5.x and 6.x only)
 * Returns Icon Element, Icon Class, Icon Unicode, or an Object including the element, class, unicode value, and SVG data (if applicable)
 * Optionally enqueues Font Awesome in footer where needed (when a FontAwesome field is being used on the page))
 * Integrates with the [FontAwesome GraphQL](https://docs.fontawesome.com/apis/graphql) for loading your [FontAwesome Kits](https://docs.fontawesome.com/web/setup/use-kit), searching for icons, and loading the latest version of FontAwesome
@@ -74,7 +74,7 @@ This notification message is filterable so you can customize it to better repres
 * **ACFFA_admin_enqueue_fa**: Return false to stop enqueueing FontAwesome in the admin area. Useful if you already have FontAwesome enqueued by some other means.
 * **ACFFA_get_icons**: (Applies to FontAwesome 4.x and 5.x icons only) Filter the array of icons and icon details loaded from the database
 * **ACFFA_get_fa_url**: Filter the URL used for enqueuing FontAwesome in the frontend and admin areas of the site.
-* **ACFFA_override_major_version**: Filter to manually set the 'major' version of FontAwesome to load (accepts either 4, 5, or 6). NOTE: This filter must be registered before any calls to ACF get_field() function are made.
+* **ACFFA_override_major_version**: Filter to manually set the 'major' version of FontAwesome to load (accepts either 4, 5, 6, or 7). NOTE: This filter must be registered before any calls to ACF get_field() function are made.
 * **ACFFA_fa_api_key**: Filter to programmatically set the FontAwesome API key.
 * **ACFFA_fa_kit_token**: Filter to programmatically set the FontAwesome kit token.
 

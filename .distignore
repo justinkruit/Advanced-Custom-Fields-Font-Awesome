@@ -1,6 +1,7 @@
 /.wordpress-org
 /.git
 /.github
+/.idea
 /node_modules
 
 .distignore
