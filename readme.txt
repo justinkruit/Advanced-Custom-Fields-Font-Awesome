@@ -4,7 +4,7 @@ Contributors: justinkruit, mattkeys
 Tags: Advanced Custom Fields, ACF, Font Awesome, FontAwesome
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 6.2.5
+Stable tag: 6.2.6
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -90,6 +90,11 @@ This notification message is filterable so you can customize it to better repres
 Please report security bugs found in the source code of the Advanced Custom Fields: Font Awesome Field plugin through the [Patchstack Vulnerability Disclosure  Program](https://patchstack.com/database/vdp/d5028112-9b80-4292-b5da-bc0e3c1cac0d). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
 
 == Changelog ==
+
+= 6.2.6 =
+* Bugfix: Clearing an icon in an ACF Block using a FontAwesome 7 field did not update the preview, and the icon could come back after saving.
+* Bugfix: Picking an icon in an ACF Block did not update the block when 'Show Icon Preview' was turned off.
+* Bugfix: After clearing an icon in a FontAwesome 7 field, the icon picker showed all icon sets instead of only the ones selected in the field settings.
 
 = 6.2.5 =
 * Bugfix: Custom kit icons selected with the FontAwesome 7 icon picker caused "Undefined property" PHP warnings when using the 'Icon Object' return format. The `svg` property is now only included when SVG data is available.
