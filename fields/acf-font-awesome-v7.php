@@ -92,9 +92,9 @@ if (! class_exists('acf_field_font_awesome')) :
 				'chisel_regular'         => __('Chisel (Regular)', 'acf-font-awesome'),
 				'notdog_solid'           => __('Notdog (Solid)', 'acf-font-awesome'),
 				'notdog-duo_solid'       => __('Notdog Duo (Solid)', 'acf-font-awesome'),
-				'utility_semisolid'      => __('Utility (Solid)', 'acf-font-awesome'),
-				'utility-duo_semisolid'  => __('Utility Duo (Solid)', 'acf-font-awesome'),
-				'utility-fill_semisolid' => __('Utility Fill (Solid)', 'acf-font-awesome'),
+				'utility_semibold'       => __('Utility (Semibold)', 'acf-font-awesome'),
+				'utility-duo_semibold'   => __('Utility Duo (Semibold)', 'acf-font-awesome'),
+				'utility-fill_semibold'  => __('Utility Fill (Semibold)', 'acf-font-awesome'),
 				'graphite_thin'          => __('Graphite (Thin)', 'acf-font-awesome'),
 				'pixel_regular'          => __('Pixel (Regular)', 'acf-font-awesome'),
 				'mosaic_solid'           => __('Mosaic (Solid)', 'acf-font-awesome'),
@@ -108,6 +108,9 @@ if (! class_exists('acf_field_font_awesome')) :
 				if (($key = array_search('duotone', $field['icon_sets'])) !== FALSE) {
 					$field['icon_sets'][$key] = 'duotone_solid';
 				}
+
+				// Fix utility families previously saved with the wrong style name
+				$field['icon_sets'] = preg_replace('/^(utility(?:-duo|-fill)?)_semisolid$/', '$1_semibold', $field['icon_sets']);
 			}
 
 			$selected_field_sets	= ! empty($field['icon_sets']) ? $field['icon_sets'] : ['classic_solid', 'classic_regular', 'brands'];
